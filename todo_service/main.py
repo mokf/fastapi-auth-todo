@@ -1,7 +1,7 @@
 import os
 import requests
 from fastapi import FastAPI, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
@@ -13,14 +13,14 @@ app = FastAPI(title="Todo Service")
 
 AUTH_SERVICE_URL = os.getenv("AUTH_SERVICE_URL", "http://localhost:8001")
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
+security = HTTPBearer()
 
-
-def get_current_user_id(token: str = Depends(oauth2_scheme)):
+def get_current_user_id(credentials: HTTPAuthorizationCredentials = Depends(security)):
     """
     Validates the token by making a request to the Auth Service.
     Returns user_id if the token is ok.
     """
+    token = credentials.credentials
     try:
         response = requests.get(
             f"{AUTH_SERVICE_URL}/me",

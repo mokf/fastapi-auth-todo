@@ -4,11 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a72f31c8-fe54-4d02-9c09-e39f6d93658f" name="Changes" comment="Auth Service: Setup Docker env, Database connection and User model">
-      <change afterPath="$PROJECT_DIR$/auth_service/schemas.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth_service/security.py" afterDir="false" />
+    <list default="true" id="a72f31c8-fe54-4d02-9c09-e39f6d93658f" name="Changes" comment="Auth Service: Implement Register, Login and Me endpoints with JWT security">
+      <change afterPath="$PROJECT_DIR$/todo_service/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/todo_service/database.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/todo_service/main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/todo_service/models.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/todo_service/requirements.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/todo_service/schemas.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/auth_service/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/auth_service/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,7 +70,7 @@
       <option name="presentableId" value="Default" />
       <updated>1768504926816</updated>
       <workItem from="1768504927867" duration="3332000" />
-      <workItem from="1768509032951" duration="1667000" />
+      <workItem from="1768509032951" duration="3638000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit: Add project structure and Docker orchestration config">
       <option name="closed" value="true" />
@@ -85,7 +88,15 @@
       <option name="project" value="LOCAL" />
       <updated>1768509236305</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Auth Service: Implement Register, Login and Me endpoints with JWT security">
+      <option name="closed" value="true" />
+      <created>1768511333945</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1768511333945</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -105,6 +116,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Initial commit: Add project structure and Docker orchestration config" />
     <MESSAGE value="Auth Service: Setup Docker env, Database connection and User model" />
-    <option name="LAST_COMMIT_MESSAGE" value="Auth Service: Setup Docker env, Database connection and User model" />
+    <MESSAGE value="Auth Service: Implement Register, Login and Me endpoints with JWT security" />
+    <option name="LAST_COMMIT_MESSAGE" value="Auth Service: Implement Register, Login and Me endpoints with JWT security" />
   </component>
 </project>

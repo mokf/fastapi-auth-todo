@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: microservices_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_DB: app_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app_network
+
+  # Auth Service (Identity Provider)
+  auth_service:
+    build: ./auth_service
+    container_name: auth_service
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./auth_service:/app
+    ports:
+      - "8001:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres_password@db:5432/app_db
+      SECRET_KEY: super_secret_key_change_me
+    depends_on:
+      - db
+    networks:
+      - app_network
+
+  # Todo Service (Resource Provider)
+  todo_service:
+    build: ./todo_service
+    container_name: todo_service
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./todo_service:/app
+    ports:
+      - "8002:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres_password@db:5432/app_db
+      AUTH_SERVICE_URL: http://auth_service:8000
+      SECRET_KEY: super_secret_key_change_me
+    depends_on:
+      - db
+    networks:
+      - app_network
+
+volumes:
+  postgres_data:
+
+networks:
+  app_network:
+    driver: bridge

@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a72f31c8-fe54-4d02-9c09-e39f6d93658f" name="Changes" comment="Refactor: Fix bcrypt compatibility and switch Todo Service to HTTPBearer for Swagger UI support">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-    </list>
+    <list default="true" id="a72f31c8-fe54-4d02-9c09-e39f6d93658f" name="Changes" comment="Docs: Add final documentation, architecture diagram and run instructions" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -66,7 +63,7 @@
       <updated>1768504926816</updated>
       <workItem from="1768504927867" duration="3332000" />
       <workItem from="1768509032951" duration="7016000" />
-      <workItem from="1768562710264" duration="1711000" />
+      <workItem from="1768562710264" duration="2181000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit: Add project structure and Docker orchestration config">
       <option name="closed" value="true" />
@@ -108,7 +105,15 @@
       <option name="project" value="LOCAL" />
       <updated>1768517320695</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Docs: Add final documentation, architecture diagram and run instructions">
+      <option name="closed" value="true" />
+      <created>1768564718393</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1768564718393</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -131,6 +136,7 @@
     <MESSAGE value="Auth Service: Implement Register, Login and Me endpoints with JWT security" />
     <MESSAGE value="Todo Service: Implement Task CRUD with synchronous Auth Service validation" />
     <MESSAGE value="Refactor: Fix bcrypt compatibility and switch Todo Service to HTTPBearer for Swagger UI support" />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactor: Fix bcrypt compatibility and switch Todo Service to HTTPBearer for Swagger UI support" />
+    <MESSAGE value="Docs: Add final documentation, architecture diagram and run instructions" />
+    <option name="LAST_COMMIT_MESSAGE" value="Docs: Add final documentation, architecture diagram and run instructions" />
   </component>
 </project>

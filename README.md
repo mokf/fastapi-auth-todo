@@ -48,6 +48,7 @@ The project uses PostgreSQL.
 | status      | String       | default: 'todo'                             |
 | user_id     | Integer      | Logical link to User ID (from Auth Service) |
 
+## 4. Architecture Diagram
 ```mermaid
 graph LR
     Client([Client / Browser])

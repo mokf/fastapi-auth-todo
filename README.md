@@ -1,18 +1,20 @@
-# Distributed Auth & Todo System
+# Distributed Auth & Todo System (Polyglot)
 
-## 1. General Description
-This project represents a microservices-based architecture for a Task Management System. It demonstrates the interaction between an Identity Provider (Auth Service) and a Resource Provider (Todo Service) using a secure token-based authentication mechanism.
+## 1. Project Overview
+This project demonstrates a **Polyglot Microservices Architecture**.
+- **Auth Service (Python):** Handles identity using FastAPI & SQLAlchemy.
+- **Todo Service (Node.js):** Handles tasks using Express & Sequelize.
 
-The system is built to showcase:
-- **Microservices communication** (synchronous HTTP).
-- **Containerization** with Docker & Docker Compose.
-- **Database management** with PostgreSQL (handling multiple schemas/tables).
-- **REST API design** with FastAPI.
-
+**Stack:**
+- Python 3.9 (FastAPI)
+- Node.js 18 (Express)
+- PostgreSQL
+- Docker Compose
 ## 2. Project Structure
 ```text
 .
-├── auth_service/          # Identity Provider
+├── .github/               # CI/CD Workflows
+├── auth_service/          # Identity Provider (Python/FastAPI)
 │   ├── main.py            # API Routes (Register, Login, Me)
 │   ├── models.py          # User DB Model
 │   ├── schemas.py         # Pydantic DTOs
@@ -20,13 +22,12 @@ The system is built to showcase:
 │   ├── database.py        # DB Connection
 │   ├── Dockerfile
 │   └── requirements.txt
-├── todo_service/          # Task Manager
-│   ├── main.py            # API Routes (CRUD Tasks + Auth check)
-│   ├── models.py          # Task DB Model
-│   ├── schemas.py         # Pydantic DTOs
-│   ├── database.py        # DB Connection
-│   ├── Dockerfile
-│   └── requirements.txt
+├── tests/                 # Integration Tests (Python/Pytest)
+├── todo_service/          # Task Manager (Node.js/Express)
+│   ├── index.js           # Main App (Express + Routes + Model)
+│   ├── database.js        # DB Connection (Sequelize)
+│   ├── package.json       # Node Dependencies
+│   └── Dockerfile
 ├── docker-compose.yml     # Infrastructure Orchestration
 └── README.md              # Documentation
 ```

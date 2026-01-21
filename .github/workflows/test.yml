@@ -7,7 +7,7 @@ on:
     branches: ["main"]
 
 jobs:
-  test:
+  test-python-auth:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,15 +19,34 @@ jobs:
       with:
         python-version: '3.9'
 
-    - name: Install dependencies
+    - name: Install Python dependencies
       run: |
         python -m pip install --upgrade pip
-        # Ставимо бібліотеки сервісів
         pip install -r auth_service/requirements.txt
-        # Ставимо бібліотеки для тестів
         pip install pytest httpx
 
-    - name: Run Tests
+    - name: Run Python Tests
       run: |
         export PYTHONPATH=$PYTHONPATH:.
         pytest
+
+  test-nodejs-todo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Node dependencies
+        run: |
+          cd todo_service
+          npm install
+
+      - name: Run Node Tests
+        run: |
+          cd todo_service
+          npm test

@@ -90,7 +90,10 @@ app.get('/tasks', authMiddleware, async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+module.exports = { app, sequelize };
 
-app.listen(PORT, () => {
-  console.log(`Todo Service (Node.js) running on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Todo Service (Node.js) running on port ${PORT}`);
+  });
+}
